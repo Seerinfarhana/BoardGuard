@@ -1,0 +1,30 @@
+{
+  "dataset": "data/synthetic_yolo/data.yaml",
+  "split": "test",
+  "checkpoint": "demo.pt",
+  "precision": 0.9757049481201675,
+  "recall": 1.0,
+  "mAP50": 1.0,
+  "mAP50_95": 0.8646415474880822,
+  "classes": [
+    {
+      "id": 0,
+      "name": "open_trace",
+      "mAP50_95": 0.7860286028602861
+    },
+    {
+      "id": 1,
+      "name": "copper_bridge",
+      "mAP50_95": 0.8810643564356436
+    },
+    {
+      "id": 2,
+      "name": "missing_component",
+      "mAP50_95": 0.9268316831683169
+    }
+  ],
+  "note": "Metrics describe the supplied dataset split only; not production accuracy.",
+  "test_images": 20,
+  "annotated_objects": 29,
+  "dataset_scope": "Generated synthetic patterns only; 100 train, 20 validation, 20 test images."
+}

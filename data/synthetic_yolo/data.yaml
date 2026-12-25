@@ -1,0 +1,8 @@
+# Synthetic research/demo dataset. Not real DeepPCB.
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: open_trace
+  1: copper_bridge
+  2: missing_component

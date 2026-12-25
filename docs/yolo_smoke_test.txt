@@ -1,0 +1,33 @@
+{
+  "yolo_clean": {
+    "status": "PASS",
+    "classes": []
+  },
+  "yolo_open": {
+    "status": "FAIL",
+    "classes": [
+      "Open Trace"
+    ]
+  },
+  "yolo_bridge": {
+    "status": "FAIL",
+    "classes": [
+      "Copper Bridge"
+    ]
+  },
+  "yolo_missing": {
+    "status": "FAIL",
+    "classes": [
+      "Missing Component"
+    ]
+  },
+  "yolo_mixed": {
+    "status": "FAIL",
+    "classes": [
+      "Open Trace",
+      "Missing Component",
+      "Copper Bridge"
+    ]
+  }
+}
+PASS: five bundled YOLO fixtures and synthetic-only out-of-domain review gate.

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoardGuard | Visual Inspection</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+ <a class="brand" href="/" aria-label="BoardGuard home"><span class="logo"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="22" rx="5" stroke="currentColor" stroke-width="2"/><path d="M12 5v-4m8 4v-4M12 31v-4m8 4v-4M5 12H1m4 8H1m30-8h-4m4 8h-4m-16-4 4 4 7-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Board<span class="accent">Guard</span><small>VISUAL QUALITY CONTROL</small></span></a>
+ <div class="section-label">WORKSPACE</div>
+ <nav aria-label="Main navigation">
+ <button class="nav active" data-view="inspect"><span class="navicon">◈</span> Inspection</button>
+ <button class="nav" data-view="history"><span class="navicon">◷</span> Inspection history</button>
+ <button class="nav" data-view="model"><span class="navicon">◇</span> Model & dataset</button>
+ </nav>
+ <div class="side-bottom"><div class="engine-status"><span class="status-dot" id="engine-dot"></span><div><strong id="engine-title">Connecting</strong><small id="engine-subtitle">Checking local engine</small></div></div><span class="side-note">Local workspace · v1.0</span></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash"> / </span><span id="breadcrumb">Inspection</span></div><div class="top-status"><span class="status-dot"></span><span>Local inspection workstation</span></div></header>
+<div class="content">
+<section id="inspect-view" class="view">
+<div class="page-head"><div><h1>PCB Inspection</h1><p>Compare circuit boards, locate anomalies and review visual inspection evidence.</p></div><button id="new-inspection" class="btn secondary">+ New inspection</button></div>
+<div class="kpi-grid">
+ <div class="kpi"><span>Total inspections</span><strong id="total-count">—</strong><small>Saved in local history</small></div>
+ <div class="kpi"><span><i class="dot pass"></i> Passed</span><strong id="pass-count">—</strong><small>No detected anomalies</small></div>
+ <div class="kpi"><span><i class="dot fail"></i> Failed</span><strong id="fail-count">—</strong><small>Visual findings detected</small></div>
+ <div class="kpi"><span><i class="dot review"></i> Needs review</span><strong id="review-count">—</strong><small>Acquisition uncertainty</small></div>
+</div>
+<div class="workspace">
+ <section class="panel config-panel">
+  <div class="panel-heading"><div><h2>Inspection setup</h2><p>Select a board and detection method.</p></div></div>
+  <form id="inspection-form">
+  <div class="form-group"><label for="mode">Detection method</label><select id="mode" name="mode"><option value="reference">Reference comparison · OpenCV</option><option value="yolo">YOLO object detection</option><option value="hybrid">Hybrid · reference + YOLO</option></select><p class="help" id="mode-help">Compare against a known-good image of the same PCB.</p></div>
+  <div class="segmented" role="group" aria-label="Input source"><button type="button" class="segment active" data-source="demo">Demo samples</button><button type="button" class="segment" data-source="upload">Upload images</button></div>
+  <div id="demo-fields"><label>Test sample <span class="muted">(synthetic)</span></label><div id="sample-grid" class="sample-grid"></div></div>
+  <div id="upload-fields" hidden>
+   <label class="file-label" id="reference-label">Golden reference<input id="reference-input" type="file" accept="image/*"><span class="upload-preview" id="reference-preview">Choose known-good PCB</span></label>
+   <label class="file-label">Test board<input id="test-input" type="file" accept="image/*" capture="environment"><span class="upload-preview" id="test-preview">Choose PCB photo</span></label>
+   <label class="file-label" id="manifest-label">Component regions (optional)<input id="manifest-input" type="file" accept=".json,application/json"><span id="manifest-preview">Choose component manifest JSON</span></label>
+   <div class="manifest-tools" id="manifest-tools"><button class="btn secondary" type="button" id="edit-regions">Draw component regions</button><a href="/demo/components.json" download>Example JSON</a></div>
+  </div>
+  <details class="advanced"><summary>Inspection parameters <span>⚙</span></summary>
+   <div class="param" id="reference-params"><label for="threshold">Difference threshold <output id="threshold-value">45</output></label><input id="threshold" type="range" min="15" max="120" value="45"><p class="help">Lower values detect more subtle differences.</p>
+   <label for="min-area">Minimum region area (px²) <output id="area-value">28</output></label><input id="min-area" type="number" min="8" max="5000" value="28">
+   <label class="checkbox"><input type="checkbox" id="align" checked> Automatic translation alignment</label></div>
+   <div class="param" id="yolo-params" hidden><label for="confidence">YOLO confidence <output id="confidence-value">0.35</output></label><input id="confidence" type="range" min=".1" max=".95" step=".05" value=".35"></div>
+  </details>
+  <button type="submit" id="run" class="btn primary run-button"><span>▶</span> Run inspection</button>
+  <p class="error" id="error" role="alert" hidden></p>
+  </form>
+ </section>
+ <section class="panel evidence-panel">
+  <div class="panel-heading"><div><h2>Inspection evidence</h2><p id="board-label">Select an input to begin.</p></div><span class="pill neutral" id="result-status">READY</span></div>
+  <div class="image-tabs" id="image-tabs"><button data-image="annotated" class="active">Annotated</button><button data-image="test">Test board</button><button data-image="reference">Reference</button><button data-image="heatmap">Heatmap</button><button data-image="mask">Mask</button><button data-image="original">Original</button></div>
+  <div class="viewer" id="viewer"><img id="board-image" alt="Selected PCB sample" src="/demo/mixed.png"><div id="image-overlay" class="image-overlay"></div><span id="viewer-label" class="image-label">SYNTHETIC DEMO PREVIEW</span></div>
+  <div class="viewer-footer"><span id="image-info">Awaiting inspection</span><div><button class="text-btn" id="zoom" disabled>Full image ↗</button><a class="text-btn" id="download-image" download hidden>Download PNG ↓</a></div></div>
+  <div class="result-stats"><div><span>Findings</span><strong id="finding-count">—</strong></div><div><span>Changed area</span><strong id="change-percent">—</strong></div><div><span>Processing</span><strong id="processing-ms">—</strong></div><div><span>Coverage</span><strong id="coverage">—</strong></div></div>
+  <div id="warnings" class="warnings" hidden></div>
+ </section>
+</div>
+<section class="panel findings-panel">
+ <div class="panel-heading"><div><h2>Inspection findings <span class="count-badge" id="findings-badge">0</span></h2><p id="findings-copy">Run an inspection to review localized defects.</p></div><div class="export-row"><a id="csv" class="btn secondary disabled" download>Export CSV</a><a id="json" class="btn secondary disabled" download>Export JSON</a></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Detection source</th><th>Score</th><th>Area (px²)</th><th>Severity</th></tr></thead><tbody id="findings-body"><tr><td colspan="5" class="empty-cell">No inspection results yet.</td></tr></tbody></table></div>
+ <p class="table-note">Reference scores measure visual differences, not probabilities. PASS means no findings at the current settings, not electrical certification.</p>
+</section>
+</section>
+<section id="history-view" class="view" hidden><div class="page-head"><div><h1>Inspection history</h1><p>Review saved results and export evidence from earlier inspections.</p></div><button id="refresh-history" class="btn secondary">Refresh</button></div><section class="panel"><div class="panel-heading"><div><h2>Saved inspections</h2><p>Stored locally in SQLite with the associated images.</p></div><select id="history-filter" aria-label="Filter inspection status"><option value="">All statuses</option><option>PASS</option><option>FAIL</option><option>REVIEW</option></select></div><div class="table-wrap"><table><thead><tr><th>Board / source</th><th>Result</th><th>Method</th><th>Findings</th><th>Time</th><th></th></tr></thead><tbody id="history-body"></tbody></table></div></section></section>
+<section id="model-view" class="view" hidden>
+ <div class="page-head"><div><h1>Model & dataset</h1><p>Inspect the active engine and configure a trained defect detector.</p></div><button id="refresh-model" class="btn secondary">Refresh status</button></div>
+ <div class="model-grid"><section class="panel model-card"><h2>Reference engine <span class="pill good">ACTIVE</span></h2><p>OpenCV comparison works without training. It compares aligned board images, localizes changed regions and checks optional component regions.</p><dl><dt>OpenCV version</dt><dd id="opencv-version">—</dd><dt>Acquisition</dt><dd>PNG / JPG / WebP / BMP / TIFF</dd><dt>Registration</dt><dd>Phase correlation + local translation refinement</dd><dt>Output</dt><dd>Bounding boxes, change mask, heatmap</dd></dl></section>
+ <section class="panel model-card"><h2>YOLO detector <span class="pill neutral" id="model-pill">CHECKING</span></h2><p id="model-message"></p><dl><dt>Ultralytics package</dt><dd id="model-installed">—</dd><dt>Checkpoint</dt><dd id="model-checkpoint">—</dd><dt>Inference</dt><dd id="model-image-size">—</dd></dl><div id="model-evaluation" class="model-evaluation" hidden><h3>Held-out evaluation</h3><p id="evaluation-scope"></p><div class="evaluation-grid" id="evaluation-grid"></div></div><p class="subtle">DeepPCB predicts bare-board trace defects. Assembled-component defects need a separately annotated component dataset.</p></section></div>
+ <section class="panel guide-panel"><h2>Training workflow</h2><ol><li><strong>Acquire and annotate</strong><p>Download the public DeepPCB dataset for bare-board defects, or export an assembled-board dataset from Roboflow in YOLO detection format.</p><a href="https://github.com/tangsanli5201/DeepPCB" target="_blank" rel="noopener noreferrer">DeepPCB repository ↗</a></li><li><strong>Prepare DeepPCB for YOLO</strong><pre>python scripts/prepare_deeppcb.py --source datasets/DeepPCB --output datasets/pcb_yolo</pre></li><li><strong>Train and evaluate</strong><pre>pip install -r requirements-ai.txt<br>python scripts/train.py --data datasets/pcb_yolo/data.yaml --epochs 50 --device cpu<br>python scripts/evaluate.py --data datasets/pcb_yolo/data.yaml --weights models/best.pt</pre></li><li><strong>Activate the checkpoint</strong><p>The bundled synthetic checkpoint is optional and intended for demonstration only. Training copies your own best checkpoint to models/best.pt; restart to activate it.</p></li></ol></section>
+</section>
+<footer>BoardGuard · Local computer vision inspection <a href="/docs" target="_blank" rel="noopener">API documentation ↗</a></footer>
+</div>
+</main>
+<dialog id="image-dialog"><div class="dialog-heading"><strong>Inspection evidence</strong><button id="close-dialog" class="btn secondary">Close ×</button></div><img id="dialog-image" alt="Full inspection image"></dialog>
+<dialog id="regions-dialog"><div class="dialog-heading"><div><strong>Define component inspection regions</strong><p class="help">Draw a rectangle around each component on the reference image. Use unique names such as U1 or R12.</p></div><button id="close-regions" class="btn secondary">Cancel</button></div><div class="roi-layout"><canvas id="roi-canvas" aria-label="Reference board region editor"></canvas><div class="roi-controls"><label for="roi-name">Component name</label><input type="text" id="roi-name" maxlength="60" placeholder="e.g. U1"><p class="help" id="roi-status" role="status">Drag on the reference image to select a region.</p><button id="add-region" class="btn secondary" disabled>Add region</button><div id="roi-list"></div><button id="save-regions" class="btn primary">Use regions</button><button id="export-regions" class="btn secondary">Download JSON</button></div></div></dialog>
+</body></html>

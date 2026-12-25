@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "torch": "2.7.1+cpu",
+    "torchvision": "0.22.1+cpu",
+    "ultralytics": "8.4.257",
+    "opencv-python": "5.1.0.95",
+    "fastapi": "0.141.1",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "python-multipart": "0.0.32",
+    "uvicorn": "0.52.1"
+  }
+}

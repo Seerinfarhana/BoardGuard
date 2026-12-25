@@ -1,0 +1,42 @@
+{
+  "yolo_clean": {
+    "name": "Clean training-style board",
+    "description": "Held-out synthetic YOLO test fixture",
+    "labels": [],
+    "dataset_sample": "test_0016"
+  },
+  "yolo_open": {
+    "name": "Open trace",
+    "description": "Held-out synthetic YOLO test fixture",
+    "labels": [
+      "0 0.257812 0.684375 0.065625 0.106250"
+    ],
+    "dataset_sample": "test_0003"
+  },
+  "yolo_bridge": {
+    "name": "Copper bridge",
+    "description": "Held-out synthetic YOLO test fixture",
+    "labels": [
+      "1 0.284375 0.562500 0.068750 0.118750"
+    ],
+    "dataset_sample": "test_0000"
+  },
+  "yolo_missing": {
+    "name": "Missing component",
+    "description": "Held-out synthetic YOLO test fixture",
+    "labels": [
+      "2 0.220312 0.468750 0.153125 0.256250"
+    ],
+    "dataset_sample": "test_0004"
+  },
+  "yolo_mixed": {
+    "name": "Multiple trained classes",
+    "description": "Held-out synthetic YOLO test fixture",
+    "labels": [
+      "0 0.515625 0.432812 0.093750 0.065625",
+      "1 0.296875 0.390625 0.068750 0.118750",
+      "2 0.306250 0.759375 0.287500 0.175000"
+    ],
+    "dataset_sample": "test_0001"
+  }
+}

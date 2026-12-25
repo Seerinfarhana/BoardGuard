@@ -1,0 +1,153 @@
+{
+  "scope": "Six deterministic synthetic test fixtures; not production or model validation.",
+  "board_status_matches": 6,
+  "boards": 6,
+  "class_agnostic_localization": {
+    "0.33": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "0.5": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666
+    }
+  },
+  "samples": [
+    {
+      "sample": "healthy",
+      "expected_status": "PASS",
+      "status": "PASS",
+      "predictions": [],
+      "truth": [],
+      "processing_ms": 142.3
+    },
+    {
+      "sample": "missing",
+      "expected_status": "FAIL",
+      "status": "FAIL",
+      "predictions": [
+        [
+          110,
+          323,
+          300,
+          462
+        ]
+      ],
+      "truth": [
+        [
+          110,
+          323,
+          300,
+          462
+        ]
+      ],
+      "processing_ms": 146.7
+    },
+    {
+      "sample": "bridge",
+      "expected_status": "FAIL",
+      "status": "FAIL",
+      "predictions": [
+        [
+          154,
+          95,
+          168,
+          115
+        ]
+      ],
+      "truth": [
+        [
+          153,
+          92,
+          170,
+          118
+        ]
+      ],
+      "processing_ms": 168.3
+    },
+    {
+      "sample": "open",
+      "expected_status": "FAIL",
+      "status": "FAIL",
+      "predictions": [
+        [
+          775,
+          406,
+          792,
+          417
+        ]
+      ],
+      "truth": [
+        [
+          773,
+          404,
+          793,
+          424
+        ]
+      ],
+      "processing_ms": 175.0
+    },
+    {
+      "sample": "mixed",
+      "expected_status": "FAIL",
+      "status": "FAIL",
+      "predictions": [
+        [
+          110,
+          323,
+          300,
+          462
+        ],
+        [
+          154,
+          95,
+          168,
+          115
+        ],
+        [
+          775,
+          406,
+          792,
+          417
+        ]
+      ],
+      "truth": [
+        [
+          110,
+          323,
+          300,
+          462
+        ],
+        [
+          153,
+          92,
+          170,
+          118
+        ],
+        [
+          773,
+          404,
+          793,
+          424
+        ]
+      ],
+      "processing_ms": 160.4
+    },
+    {
+      "sample": "shifted",
+      "expected_status": "REVIEW",
+      "status": "REVIEW",
+      "predictions": [],
+      "truth": [],
+      "processing_ms": 197.7
+    }
+  ]
+}

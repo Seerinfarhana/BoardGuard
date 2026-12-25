@@ -1,0 +1,56 @@
+test_home_and_status (test_boardguard.ApiTests.test_home_and_status) ... ok
+test_invalid_requests (test_boardguard.ApiTests.test_invalid_requests) ... ok
+test_sample_end_to_end (test_boardguard.ApiTests.test_sample_end_to_end) ... ok
+test_upload_end_to_end (test_boardguard.ApiTests.test_upload_end_to_end) ... ok
+test_box_conversion (test_boardguard.DatasetTests.test_box_conversion) ... ok
+test_official_split_structure (test_boardguard.DatasetTests.test_official_split_structure) ... ok
+test_all_fault_samples (test_boardguard.InspectionTests.test_all_fault_samples) ... ok
+test_aspect_ratio (test_boardguard.InspectionTests.test_aspect_ratio) ... ok
+test_bad_image (test_boardguard.InspectionTests.test_bad_image) ... ok
+test_blank_review (test_boardguard.InspectionTests.test_blank_review) ... ok
+test_component_roi (test_boardguard.InspectionTests.test_component_roi) ... ok
+test_global_exposure (test_boardguard.InspectionTests.test_global_exposure) ... ok
+test_healthy (test_boardguard.InspectionTests.test_healthy) ... ok
+test_invalid_manifest (test_boardguard.InspectionTests.test_invalid_manifest) ... ok
+test_invalid_settings (test_boardguard.InspectionTests.test_invalid_settings) ... ok
+test_shifted_requires_review (test_boardguard.InspectionTests.test_shifted_requires_review) ... ok
+test_yolo_routing (test_boardguard.InspectionTests.test_yolo_routing) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.236s
+
+OK
+{
+  "split_method": "group-held-out validation; official test list preserved",
+  "source": "/tmp/tmpp5g0vrlx/PCBData",
+  "splits": {
+    "train": {
+      "images": 1,
+      "boxes": {
+        "open": 1
+      },
+      "groups": [
+        "g1"
+      ]
+    },
+    "val": {
+      "images": 1,
+      "boxes": {
+        "open": 1
+      },
+      "groups": [
+        "g2"
+      ]
+    },
+    "test": {
+      "images": 1,
+      "boxes": {
+        "open": 1
+      },
+      "groups": [
+        "g3"
+      ]
+    }
+  }
+}
+Dataset YAML: /tmp/tmpp5g0vrlx/out/data.yaml
